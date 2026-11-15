@@ -375,6 +375,7 @@ These connectors/termination points appear in multiple harness BOMs — source o
 | 1 | Superseal 2-way | 🔁 Same boost solenoid as M52 |
 | 1 | VW/Tyco Micro Timer 1.5mm Sealed, 2-pin — `1J0 973 702` female pigtail | N205 VVT solenoid (cam adjustment valve). Solenoid male body: `1J0 973 802`. Pre-made pigtail: automotive-connectors.com `42121600-PT` (~30 cm leads) or Amazon B0D8FH4S8T (~170 mm leads). Terminals 0.35–0.5 mm² (22 AWG) — crimp with IWISS IWS-2820M. Source: VW BGP/BGQ workshop manual + automotivetechinfo.com 2010 Golf valve timing repair. |
 | 1 | 3-pin inline | 🔁 Same Continental flex fuel sensor as M52 |
+| — | **RIFE DTM 4 Sensor Hub — optional** (Motion Raceworks `52-1503`, $139.99 + connector kit: 4× `52-1732` DTM inputs + `52-1034` DT 6-wire flying lead) | Consolidates up to 4 powered sensors onto one +5V ref + one sensor GND via a DTM breakout — replaces a buried splice branch for shared rails with a serviceable junction; the 4 sensor signals ride the same 6-wire home-run cable back to the ECU. Relevant here because Phase 3b's powered-sensor count (~9: TPS1/TPS2, APS1/APS2, crank Hall, cam Hall, PST-F1, clutch position, added pressure senders) forces +5V/sGND branching. MaxxECU RACE has 2× 5V rails, so this is loom-tidiness, not a pin-count fix. [motionraceworks.com](https://motionraceworks.com/products/rife-dtm-cable-hub-4-input-distribution-hub-gss-a) |
 
 ### Cables (additions over M52)
 
