@@ -75,7 +75,7 @@
 #     APS2 → C2 (verify pin), +5V rails → C1 G1 shared, SGND rails → C1 H1.
 #     See harnesses/firewall-crossing-maven.wv and harnesses/epedal-bmw-e46.wv.
 #   + OEM ME7.1.1 engine connector reference:
-#     Crank VR: ME7 pin 82  |  Cam Hall: pin 86  |  CLT: pin 93  |  MAP: pin 101
+#     Crank (Hall): ME7 pin 82  |  Cam Hall: pin 86  |  CLT: pin 93  |  MAP: pin 101
 #     INJ 1-5: pins 96/97/112/88/89  |  IGN 1-5: pins 102/103/111/94/95
 #     Knock: pins 106/107  |  DBW TB: pins 84(Mot+)/92(Mot-)/117(TPS1)/118(TPS2)
 #
@@ -88,9 +88,10 @@
 #       the07k.wiki/wiki/Standalone_Management: "The 07K engine uses a Hall Effect crank
 #       position sensor." BGP wiring diagram labels are WRONG ("VR+/VR-/Shield") per
 #       the07k.wiki — "same sensor diagram shown but different sensors are used."
-#       Connector body: 3-pin oval VW housing (same body as cam sensor; DIFFERENT pinout).
-#       Crank: +5V/Signal/SensorGND. Cam: +5V/SensorGND/Signal.
-#       ⚠️ Label pigtails CRANK and CAM at crimp time — identical housing, different pinout!
+#       Connector body: 3-pin oval VW housing (same body and same pin order as cam sensor).
+#       Crank and cam: pin 1 +5V / pin 2 Signal / pin 3 Sensor GND (the07k.wiki/wiki/Standalone_Management,
+#       numbered on the rear of the sensor plug). Meter the sensor plugs before crimping.
+#       ⚠️ Label pigtails CRANK and CAM at crimp time — identical housing and pin order, different ECU pins!
 #       Location: cylinder 5 side — G28 "secured to the control housing cover"
 #       (timing chain compartment cover). Source: charm.li CBTA/BGP locations, item 12.
 #       Connector family: verify OE# 3B0973703G at engine before ordering pigtail.
@@ -390,9 +391,10 @@ connectors:
     pinlabels: ["+5V", Signal, "Sensor GND"]
     notes: >
       OE# 07K906433B (Hall sensor — confirmed Valeo 366675 / Bremi 60319 datasheets).
-      Connector body OE# 3B0973703G — same body as CAM_HALL but DIFFERENT pinout.
-      Crank: +5V / Signal / Sensor GND (Hall). Cam: +5V / Sensor GND / Signal (Hall).
-      ⚠️ LABEL PIGTAILS AT CRIMP TIME — identical housing, opposite signal/GND pinout!
+      Connector body OE# 3B0973703G — same body and same pin order as CAM_HALL.
+      Crank and cam: +5V / Signal / Sensor GND (Hall), numbered on the rear of the sensor plug
+      (the07k.wiki/wiki/Standalone_Management). Meter the sensor plugs before crimping.
+      ⚠️ LABEL PIGTAILS AT CRIMP TIME — identical housing, identical pin order, different ECU pins.
       Swapped pigtails → no-start with no obvious failure indicator.
       MTune: Trigger Input = "Digital (Hall, opto, etc)" — NOT VR sensor.
       Trigger system: N-1 / 60-2 missing tooth. ME7.1.1 harness ref: Conn B pin 82.
@@ -405,8 +407,9 @@ connectors:
     type: "VW 07K cam Hall sensor connector"
     subtype: "Hall effect, intake side top of head — +5V supply type (not +12V)"
     pincount: 3
-    pinlabels: ["+5V", "Sensor GND", Signal]
+    pinlabels: ["+5V", Signal, "Sensor GND"]
     notes: >
+      Pin order matches CRANK_HALL (the07k.wiki/wiki/Standalone_Management); meter at install.
       TODO: Confirm exact VW connector body type at install.
       ME7.1.1 harness ref: pin 86. +5V supply shared with MAP/TPS/PST-F1 on CMC G1 rail.
       Signal → CMC H4 (HOME, pin 32) — direct-terminate at engine-bay ECU.
@@ -647,8 +650,8 @@ cables:
 
   W_CAM:
     wirecount: 3
-    colors: [RD, BN, WH]
-    wirelabels: ["+5V", "Sensor GND", Signal]
+    colors: [RD, WH, BN]
+    wirelabels: ["+5V", Signal, "Sensor GND"]
     length: 0.8 m
     shield: true
     notes: >-
@@ -888,10 +891,10 @@ connections:
     - ECU_CMC: [25, 31, 29]
 
   # ── Cam / HOME trigger ─────────────────────────────────────────────────────────
-  # Signal = H4/CMC pin 32, GND = H1/CMC pin 29, +5V = G1/CMC pin 25
-  - - CAM_HALL: [3, 2, 1]
-    - W_CAM: [3, 2, 1]
-    - ECU_CMC: [32, 29, 25]
+  # +5V = G1/CMC pin 25, Signal = H4/CMC pin 32, GND = H1/CMC pin 29
+  - - CAM_HALL: [1, 2, 3]
+    - W_CAM: [1, 2, 3]
+    - ECU_CMC: [25, 32, 29]
 
   # W_CAM shield drain → CMC E3 (GND Shield, pin 19); float at sensor side
   - - W_CAM: [s]

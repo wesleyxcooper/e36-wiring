@@ -291,7 +291,7 @@ The M52 and 07K share MaxxECU trigger type (`N-1 missing tooth`, 60-2 wheel). Si
 
 | Signal | M52 Phase | 07K Phase | Change |
 |---|---|---|---|
-| Crank sensor | BMW 60-2 VR | VW 60-2 VR | Different connector, re-calibrate angle offset |
+| Crank sensor | BMW 60-2 VR | VW 60-2 Hall | Different connector, VR input becomes Hall (digital) input, re-calibrate angle offset |
 | Cam/home sensor | BMW Hall effect | VW Hall effect | Different connector |
 | CLT sensor | BMW NTC | VW NTC | Different connector + recalibrate curve |
 | TPS | BMW M52 TPS | VR6 throttle body | Different connector, same 0–5V signal |

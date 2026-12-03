@@ -365,7 +365,7 @@ These connectors/termination points appear in multiple harness BOMs — source o
 | 5 | EV14 / USCAR injector connector housing + terminals | Direct termination — housing: Bosch `1 928 402 258` (or equiv USCAR 2-pin); terminal: Bosch `1 928 499 000` or Delphi `12129476`. ⚠️ `0 280 156 127` is a **Bosch injector** PN, not a connector PN — do not order it for wiring. |
 | 5 | VAG 4-way COP connector | IGN 1-5 ignition coils (07K firing order 1-2-4-5-3) |
 | 1 | VW 07K crank Hall sensor OE# 07K906433B, 3-pin | Hall effect (confirmed — Valeo 366675 datasheet "Sensor Type: Hall Sensor"). Connector body: 3B0973703G (same as cam — label CRANK at crimp time). Pinout: +5V/Signal/SensorGND. ⚠️ Verify exact body at install. |
-| 1 | VW 07K cam Hall sensor, 3-pin | ⚠️ TODO: confirm exact body at install (+5V type — different from M52 +12V) |
+| 1 | VW 07K cam Hall sensor, 3-pin | Pinout: +5V/Signal/SensorGND (same order as crank, per the07k.wiki). ⚠️ TODO: confirm exact body at install (+5V type — different from M52 +12V) |
 | 1 | VW 07K CLT sensor connector | ⚠️ TODO: confirm connector body at install |
 | 1 | VW 07K IAT sensor connector | ⚠️ TODO: confirm connector body at install |
 | 1 | VW 07K DBW throttle body connector | ⚠️ TODO: confirm 6-pin body (Motor+/Motor−/TPS1+TPS2 +5V/GND) at install |
@@ -524,7 +524,7 @@ These connectors/termination points appear in multiple harness BOMs — source o
 | Body-x20 wire colors and gauge | Colors visible in SVG diagram — gauge TBD |
 | ~~Firewall bulkhead full pinout~~ | ✅ Done — `harnesses/firewall-crossing-maven.wv` (Maven HD30 dual 16+16). Superseded the AS79-based `firewall-bulkhead*.wv` files (deleted). |
 | ~~07K engine harness outputs~~ | ✅ Done — `maxxecu-07k.wv` authored, HTML/SVG generated |
-| 07K VW connector bodies | TODO at install — crank VR, cam Hall, CLT, DBW TB connector types unconfirmed (see maxxecu-07k.wv TODOs) |
+| 07K VW connector bodies | TODO at install — crank Hall, cam Hall, CLT, DBW TB connector types unconfirmed (see maxxecu-07k.wv TODOs) |
 | 07K DBW TB motor polarity | TODO — verify with volt meter before final crimp |
 | MaxxECU AIN assignment for APS1/APS2 | TODO — assign in MTune, update epedal-bmw-e46.wv and maxxecu-07k.wv |
 | M52 wideband O2 (LSU 4.2) harness unmodeled | `maxxecu-m52.wv` has ECU_CMC pins reserved for WBO2 but no WIDEBAND connector, W_WBO2 cable, or connections block — must be authored (with `shield: true`) before Phase 1 harness build. Do not copy the 07K LSU 4.9 pinout verbatim — LSU 4.2 pin numbering needs independent confirmation. |
@@ -554,7 +554,7 @@ These connectors/termination points appear in multiple harness BOMs — source o
 > | Run | System | Notes |
 > |-----|--------|-------|
 > | Crank trigger signal + supply/GND | M52 (Sys 2) + 07K (Sys 7) | M52: passive VR shielded pair (Signal+/Signal−/Shield→E3). 07K: Hall effect 3-wire (Signal/+5V/SensorGND); no dedicated shield drain — sensor GND to CMC H1 (pin 29). `.wv` source: `CRANK_HALL` in `maxxecu-07k.wv`. |
-> | Cam Hall sensor (+5V/GND/Signal + shield) | M52 (Sys 2) + 07K (Sys 7) | Shares E3 drain point with crank shield. |
+> | Cam Hall sensor (+5V/Signal/GND + shield) | M52 (Sys 2) + 07K (Sys 7) | Shares E3 drain point with crank shield. |
 > | E-pedal cable, both legs (cabin + engine side) | E-pedal (Sys 3) | 6-conductor shielded, 24 AWG. Single-end drain at MaxxECU end only. |
 > | Wideband O2 (WBO2) — VS/VREF/IP/RCAL | 07K (Sys 7) | ⚠️ **Fixed in this pass** — `maxxecu-07k.wv` W_WBO2 previously had no shield attribute despite being low-level analog signal near the turbo/exhaust bung; now `shield: true`. **M52 (Sys 2) WBO2 harness is a larger gap — entirely unmodeled in `maxxecu-m52.wv`** (no connector, cable, or connections block, only reserved ECU_CMC pin labels). See TODO block at top of `maxxecu-m52.wv` — must be authored (with shield) before Phase 1 harness build. |
 > | CAN bus — 8HP TCU, Gauge.S cluster, and general CAN per Sys 2 note | 8HP CAN (Sys 9A) + Gauge.S CAN (Sys 9B) + Sys 2 | Twisted pair shielded (STP) throughout. MaxxECU 8HP GEN1 harness ships pre-shielded from MaxxECU. |

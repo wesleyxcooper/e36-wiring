@@ -195,12 +195,12 @@ The shared segment is at most 150 mm — negligible impedance. The long trunk ru
 ## Connector Families — Pinout Critical Warnings
 
 ### 3B0973703G — 3-pin VAG sensor (cam / crank / MAP)
-All three connectors use the **identical physical housing**. The wiring is NOT identical:
+All three connectors use the **identical physical housing**. Crank and cam share the same pin order (the07k.wiki/wiki/Standalone_Management); meter the sensor plugs before crimping:
 
 | Sensor | Pin 1 | Pin 2 | Pin 3 |
 |--------|-------|-------|-------|
-| Crank (passive VR) | Signal+ | Signal− | Shield/GND |
-| Cam (active Hall) | +5V | GND | Signal |
+| Crank (Hall) | +5V | Signal | Sensor GND |
+| Cam (Hall) | +5V | Signal | Sensor GND |
 | MAP | +5V | GND | Signal |
 
 > ⚠️ **Label pigtails at crimp time — before the connector body goes on.** Swapping cam
@@ -347,7 +347,7 @@ At defined breakout points, groups of wires exit the main trunk and run as a sho
 |----------|----------|-----------|---------|
 | Injector | INJ 1–5 + shared +12V Coils/Inj rail wires | 1/4" (6mm) | Along injector rail |
 | Coil | IGN 1–5 + shared +12V Coils/Inj rail wires | 1/4" (6mm) | Along valve cover rail |
-| Trigger | Crank VR+/VR−/shield, Cam Hall — **shielded runs only, own sleeve, away from injector and coil primaries at all points** | 1/4" (6mm) | Front of engine toward sensors |
+| Trigger | Crank (M52 VR+/VR−/shield; 07K Hall +5V/Signal/GND), Cam Hall — **shielded runs only, own sleeve, away from injector and coil primaries at all points** | 1/4" (6mm) | Front of engine toward sensors |
 | Sensor | CLT, IAT, MAP, TPS, +5V, Sensor GND | 1/4" (6mm) | Around intake manifold |
 | Knock | KS1, KS2, Knock GND — shielded, 07K only | 1/4" (6mm) | Below intake manifold |
 | WBO2 | Wideband signal, shielded own run | 1/4" (6mm) | WBO2 controller to ECU; away from coil primaries |
@@ -410,7 +410,7 @@ Individual wires within a sub-loom run **side-by-side in parallel**. Do not twis
 
 Concentric stranding is worth considering for a long fixed-count trunk that terminates at a single connector with no intermediate branches — but that geometry does not exist in this build.
 
-**The one exception is the crank VR pair.** The VR+ and VR− wires **must be twisted together** before going into the TRIGGER sub-loom:
+**The one exception is the M52 crank VR pair (the 07K Hall crank is a three-wire run with a +5V supply, not a twisted pair).** The VR+ and VR− wires **must be twisted together** before going into the TRIGGER sub-loom:
 - Twist rate: ~1 twist per 25mm (1 twist per inch) — twist by hand from tip to tip before routing
 - **Twist direction: does not matter.** The noise-cancellation physics work identically with clockwise or counterclockwise lay — both wires still intercept the same magnetic field simultaneously. Twist whichever way feels natural.
 - The only case where twist direction matters: if two twisted pairs run inside the same sleeve side-by-side, twist them in opposite directions to minimize inductive coupling between pairs. In the TRIGGER sub-loom the crank pair is the only twisted pair, so this is not relevant here.
@@ -480,7 +480,7 @@ A service loop is a small coil of extra wire (1–2 turns, ~30–50mm diameter) 
 | MaxxECU CMC (C1 48-pin Molex) at engine-bay ECU | ✓ Individual loop per wire before entering the CMC boot | ~40 wires. Loop each wire in the harness exit area, then bundle into the CMC entry. This is the highest-density connector in the build; take the extra time. |
 | Maven HD30 dual bulkhead (Connector A + B, engine-side plugs) | ✓ Individual loop per wire + intermediate heat-shrink wrap over bundle before boot | ~12 wires total across both plugs at Phase 3b. Loop each wire, wrap the coiled bundle in 3:1 adhesive heat-shrink before sliding boots on. |
 | Maven HD30 Dual 16+16 firewall bulkhead (engine-side plugs) | ✓ Individual loop per wire + intermediate heat-shrink wrap over bundle before boot | ~12 wires total across both connectors (Connector A CAN+DCT + Connector B APS). Loop each wire, wrap the coiled bundle in 3:1 adhesive heat-shrink before sliding the boot on — holds loops organized and gives the boot a clean round profile to seat against |
-| Crank VR+/VR− connector end | ✓ Individual loop, 1–2 turns | Most vibration-sensitive signal; crank sensor at front of block sees belt-drive vibration |
+| Crank connector end (M52 VR+/VR−; 07K Hall) | ✓ Individual loop, 1–2 turns | Most vibration-sensitive signal; crank sensor at front of block sees belt-drive vibration |
 | CAM sensor connector end | ✓ Individual loop, 1–2 turns | Same rationale |
 | MaxxECU C1/C2 | ✓ Individual loop per wire + intermediate heat-shrink wrap over bundle before backshell | Molex backshell has enough internal volume; intermediate wrap holds loops organized during backshell installation. Loop protects terminals during ECU removal/reinstall |
 | EV14 injector pigtails | No | The ~50mm bare wire between sub-loom exit and connector already provides compliant slack |
@@ -642,7 +642,7 @@ Print this list before touching any wire. Source: `harnesses/maxxecu-07k.wv` —
 |-----------|---------|-----------|
 | `INJECTORS` | INJ 1–5/6 wires | M52 + 07K |
 | `COILS` | IGN 1–5/6 + +12V rail wires | M52 + 07K |
-| `TRIGGER` | Crank VR+/VR−/shield + Cam Hall | M52 + 07K |
+| `TRIGGER` | Crank (M52 VR+/VR−/shield; 07K Hall) + Cam Hall | M52 + 07K |
 | `SENSORS` | CLT, IAT, MAP, TPS, +5V, SENS-GND, PST-F1, Flex | M52 + 07K |
 | `KNOCK` | KS1, KS2, KNOCK-GND | 07K only |
 | `ACTUATORS` | VANOS, ICV-A, ICV-B, Starter, Alt-D+ | M52 (subset 07K) |
